@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Odoo: Attach Docker (debugpy)",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "127.0.0.1",
+        "port": 5678
+      },
+      "justMyCode": false,
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}/addons",
+          "remoteRoot": "/mnt/extra-addons"
+        },
+        {
+          "localRoot": "${workspaceFolder}/tutorials",
+          "remoteRoot": "/mnt/tutorials"
+        }
+      ]
+    }
+  ]
+}

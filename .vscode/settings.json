@@ -1,0 +1,7 @@
+{
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/.odoo-src",
+    "${workspaceFolder}/addons",
+    "${workspaceFolder}/tutorials"
+  ]
+}
