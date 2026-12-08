@@ -1,54 +1,54 @@
-# Panduan Perintah Terminal — Odoo 20.0 Local Development
+# Terminal Commands — Odoo 20.0 Local Development
 
-Kumpulan perintah `docker compose` dan Odoo CLI yang disesuaikan dengan environment project ini (`odoo`, `db`, named volumes resmi, dan `config/odoo.conf`).
+A handy cheat sheet of `docker compose` and Odoo CLI commands tailored to this project (`odoo`, `db`, official named volumes, and `config/odoo.conf`).
 
 ---
 
-## 1. Menyalakan, Mematikan & Monitoring Container
+## 1. Starting, Stopping & Monitoring Containers
 
 ```bash
-# Nyalakan Odoo + PostgreSQL di background
+# Start Odoo and PostgreSQL in the background
 docker compose up -d
 
-# Cek status container yang berjalan
+# Check running container status
 docker compose ps
 
-# Pantau log Odoo secara live (Ctrl+C untuk keluar)
+# Stream live Odoo logs (press Ctrl+C to exit)
 docker compose logs -f odoo
 
-# Pantau 50 baris log terakhir saja
+# View only the last 50 lines of Odoo logs
 docker compose logs --tail=50 odoo
 
-# Restart container Odoo (wajib setelah ubah odoo.conf, __manifest__.py, atau kode Python jika tanpa watchdog)
+# Restart the Odoo container (after editing odoo.conf, __manifest__.py, or Python logic)
 docker compose restart odoo
 
-# Matikan semua container (database & filestore tetap aman)
+# Stop and remove containers (databases & filestore in named volumes stay safe)
 docker compose down
 ```
 
 ---
 
-## 2. Membuat, Install & Upgrade Module
+## 2. Scaffolding, Installing & Upgrading Modules
 
-Karena kredensial DB sudah ada di `config/odoo.conf`, perintah install/upgrade cukup ditulis singkat (khusus `scaffold` tambahkan `--user $(id -u):$(id -g)` agar folder barunya dimiliki user host):
+Since DB credentials are configured in `config/odoo.conf`, install and upgrade commands stay short. For `scaffold`, pass `--user $(id -u):$(id -g)` so the generated module folder is owned by your host user:
 
 ```bash
-# Buat kerangka module baru di folder addons/
-docker compose run --rm --no-deps --user $(id -u):$(id -g) odoo scaffold NAMA_MODULE /mnt/extra-addons
+# Scaffold a new module inside addons/
+docker compose run --rm --no-deps --user $(id -u):$(id -g) odoo scaffold MODULE_NAME /mnt/extra-addons
 
-# Restart Odoo agar folder module baru terbaca di addons_path
+# Restart Odoo so the new module folder is picked up in addons_path
 docker compose restart odoo
 
-# Install module pertama kali ke database
-docker compose exec odoo odoo -d NAMA_DB -i NAMA_MODULE --stop-after-init
+# Install a module for the first time
+docker compose exec odoo odoo -d DB_NAME -i MODULE_NAME --stop-after-init
 
-# Upgrade module (setelah ubah XML view, data, security ir.access.csv, atau tambah/ubah field model)
-docker compose exec odoo odoo -d NAMA_DB -u NAMA_MODULE --stop-after-init
+# Upgrade a module (after editing XML views, data, security ir.access.csv, or model fields)
+docker compose exec odoo odoo -d DB_NAME -u MODULE_NAME --stop-after-init
 
-# Upgrade beberapa module sekaligus
-docker compose exec odoo odoo -d NAMA_DB -u mod_a,mod_b --stop-after-init
+# Upgrade multiple modules at once
+docker compose exec odoo odoo -d DB_NAME -u mod_a,mod_b --stop-after-init
 
-# Restart web server setelah install/upgrade CLI agar Registry browser ikut ter-refresh
+# Restart Odoo after CLI install/upgrade so the web server reloads the latest Registry
 docker compose restart odoo
 ```
 
@@ -57,32 +57,32 @@ docker compose restart odoo
 ## 3. Interactive Shell & PostgreSQL
 
 ```bash
-# Masuk ke Odoo Python shell (bisa langsung uji ORM: env['perpustakaan.buku'].search([]))
-docker compose exec odoo odoo shell -d NAMA_DB
+# Open the Odoo Python shell (e.g. test ORM queries: env['res.partner'].search([]))
+docker compose exec odoo odoo shell -d DB_NAME
 
-# Masuk ke shell bash di dalam container Odoo
+# Open a bash shell inside the Odoo container
 docker compose exec odoo bash
 
-# Masuk ke prompt PostgreSQL (database default)
+# Open the PostgreSQL prompt (default postgres database)
 docker compose exec db psql -U odoo -d postgres
 
-# Masuk ke prompt PostgreSQL langsung ke database Odoo tertentu
-docker compose exec db psql -U odoo -d NAMA_DB
+# Open the PostgreSQL prompt directly on a specific Odoo database
+docker compose exec db psql -U odoo -d DB_NAME
 
-# Cek daftar database yang ada di PostgreSQL
+# List all databases in PostgreSQL
 docker compose exec db psql -U odoo -l
 ```
 
 ---
 
-## 4. Menjalankan Unit Test
+## 4. Running Unit Tests
 
 ```bash
-# Jalankan seluruh test di satu module
-docker compose exec odoo odoo -d NAMA_DB -u NAMA_MODULE --test-enable --test-tags /NAMA_MODULE --stop-after-init
+# Run all tests for a single module
+docker compose exec odoo odoo -d DB_NAME -u MODULE_NAME --test-enable --test-tags /MODULE_NAME --stop-after-init
 
-# Jalankan test spesifik berdasarkan nama class/tag
-docker compose exec odoo odoo -d NAMA_DB --test-enable --test-tags .nama_test_method --stop-after-init
+# Run a specific test class or method by tag
+docker compose exec odoo odoo -d DB_NAME --test-enable --test-tags .test_method_name --stop-after-init
 ```
 
 ---
@@ -90,24 +90,24 @@ docker compose exec odoo odoo -d NAMA_DB --test-enable --test-tags .nama_test_me
 ## 5. Backup, Restore & Reset
 
 ```bash
-# Backup database PostgreSQL ke file .sql di host
-docker compose exec -T db pg_dump -U odoo NAMA_DB > backup_NAMA_DB.sql
+# Dump a PostgreSQL database to a local .sql file
+docker compose exec -T db pg_dump -U odoo DB_NAME > backup_DB_NAME.sql
 
-# Restore database dari file .sql (pastikan DB tujuan sudah dibuat dulu)
-docker compose exec -T db createdb -U odoo NAMA_DB_BARU
-docker compose exec -T db psql -U odoo -d NAMA_DB_BARU < backup_NAMA_DB.sql
+# Restore a database from a .sql dump (create the target database first)
+docker compose exec -T db createdb -U odoo NEW_DB_NAME
+docker compose exec -T db psql -U odoo -d NEW_DB_NAME < backup_DB_NAME.sql
 
-# Salin ulang source code core Odoo ke .odoo-src/ (untuk Go to Definition di IDE)
+# Refresh the local Odoo core source copy in .odoo-src/ (for IDE Go to Definition)
 rm -rf .odoo-src && mkdir -p .odoo-src
 docker compose exec -T odoo tar -C /usr/lib/python3/dist-packages -cf - odoo | tar -C .odoo-src -xf -
 
-# Reset total environment (PERHATIAN: menghapus database PostgreSQL & filestore di volumes!)
+# Full environment reset (WARNING: deletes all PostgreSQL databases and filestore volumes!)
 docker compose down -v
 ```
 
 ---
 
-## 6. URL Akses Lokal
+## 6. Local URLs
 
 - **Odoo Web:** `http://127.0.0.1:8069`
 - **Odoo Developer Mode:** `http://127.0.0.1:8069/odoo?debug=1`
