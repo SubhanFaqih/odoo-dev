@@ -1,6 +1,6 @@
 # Panduan Perintah Terminal — Odoo 20.0 Local Development
 
-Kumpulan perintah `docker compose` dan Odoo CLI yang disesuaikan dengan environment project ini (`odoo`, `db`, `mailpit`, named volumes resmi, dan `config/odoo.conf`).
+Kumpulan perintah `docker compose` dan Odoo CLI yang disesuaikan dengan environment project ini (`odoo`, `db`, named volumes resmi, dan `config/odoo.conf`).
 
 ---
 
@@ -9,9 +9,6 @@ Kumpulan perintah `docker compose` dan Odoo CLI yang disesuaikan dengan environm
 ```bash
 # Nyalakan Odoo + PostgreSQL di background
 docker compose up -d
-
-# Nyalakan beserta Mailpit (SMTP catcher lokal)
-docker compose --profile mail up -d
 
 # Cek status container yang berjalan
 docker compose ps
@@ -26,7 +23,7 @@ docker compose logs --tail=50 odoo
 docker compose restart odoo
 
 # Matikan semua container (database & filestore tetap aman)
-docker compose --profile mail down
+docker compose down
 ```
 
 ---
@@ -104,8 +101,8 @@ docker compose exec -T db psql -U odoo -d NAMA_DB_BARU < backup_NAMA_DB.sql
 rm -rf .odoo-src && mkdir -p .odoo-src
 docker compose exec -T odoo tar -C /usr/lib/python3/dist-packages -cf - odoo | tar -C .odoo-src -xf -
 
-# Reset total environment (PERHATIAN: menghapus database PostgreSQL di volume odoo-db-data!)
-docker compose --profile mail down -v
+# Reset total environment (PERHATIAN: menghapus database PostgreSQL & filestore di volumes!)
+docker compose down -v
 ```
 
 ---
@@ -115,4 +112,3 @@ docker compose --profile mail down -v
 - **Odoo Web:** `http://127.0.0.1:8069`
 - **Odoo Developer Mode:** `http://127.0.0.1:8069/odoo?debug=1`
 - **Odoo Database Manager:** `http://127.0.0.1:8069/web/database/selector` *(Master password: `admin`)*
-- **Mailpit UI (jika profile `mail` aktif):** `http://127.0.0.1:8025`

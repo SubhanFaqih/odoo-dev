@@ -36,13 +36,6 @@ services:
       - ./addons:/mnt/extra-addons
     command: ["--dev=all"]
 
-  mailpit:
-    image: axllent/mailpit:latest
-    profiles: ["mail"]
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8025:8025"
-
 volumes:
   odoo-db-data:
   odoo-web-data:
