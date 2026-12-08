@@ -1,5 +1,6 @@
-.odoo-src/
-addons/perpustakaan
+community/
 __pycache__/
 *.py[cod]
 roadmap.md
+enterprise
+addons/perpustakaan

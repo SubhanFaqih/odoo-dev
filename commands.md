@@ -97,9 +97,9 @@ docker compose exec -T db pg_dump -U odoo DB_NAME > backup_DB_NAME.sql
 docker compose exec -T db createdb -U odoo NEW_DB_NAME
 docker compose exec -T db psql -U odoo -d NEW_DB_NAME < backup_DB_NAME.sql
 
-# Refresh the local Odoo core source copy in .odoo-src/ (for IDE Go to Definition)
-rm -rf .odoo-src && mkdir -p .odoo-src
-docker compose exec -T odoo tar -C /usr/lib/python3/dist-packages -cf - odoo | tar -C .odoo-src -xf -
+# Refresh the local Odoo core source copy in community/ (for IDE Go to Definition)
+rm -rf community && mkdir -p community
+docker compose exec -T odoo tar -C /usr/lib/python3/dist-packages -cf - odoo | tar -C community -xf -
 
 # Full environment reset (WARNING: deletes all PostgreSQL databases and filestore volumes!)
 docker compose down -v

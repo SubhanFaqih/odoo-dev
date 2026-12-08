@@ -21,7 +21,7 @@ odoo-dev/
 │   └── odoo.conf           # Odoo config (addons_path, DB connection, admin_passwd, http_interface)
 ├── .vscode/
 │   └── settings.json       # Python interpreter & Ruff Format On Save settings
-├── .odoo-src/              # Local copy of Odoo core source for IDE navigation (git-ignored)
+├── community/              # Local copy of Odoo core source for IDE navigation (git-ignored)
 ├── docker-compose.yml      # db (postgres:16) & odoo (odoo:20.0) services
 ├── odools.toml             # Official Odoo Language Server (Odoo.odoo) configuration
 └── commands.md             # Handy terminal commands for daily development
@@ -54,16 +54,16 @@ Open **`http://127.0.0.1:8069`** in your browser and create your first database:
 
 ---
 
-### 2. Copy Odoo Core Source for IDE Support (`.odoo-src/`)
+### 2. Copy Odoo Core Source for IDE Support (`community/`)
 
-Because Odoo lives inside the Docker container, copy its core source code into `.odoo-src/` so your editor can give you full autocomplete and **Go to Definition** (`F12`):
+Because Odoo lives inside the Docker container, copy its core source code into `community/` so your editor can give you full autocomplete and **Go to Definition** (`F12`):
 
 ```bash
-rm -rf .odoo-src && mkdir -p .odoo-src
-docker compose exec -T odoo tar -C /usr/lib/python3/dist-packages -cf - odoo | tar -C .odoo-src -xf -
+rm -rf community && mkdir -p community
+docker compose exec -T odoo tar -C /usr/lib/python3/dist-packages -cf - odoo | tar -C community -xf -
 ```
 
-> **Tip:** Streaming with `tar` via `docker compose exec -T` avoids the `invalid symlink` error that `docker compose cp` hits on font symlinks. `.odoo-src/` is already in `.gitignore`, so it won't clutter your Git repo.
+> **Tip:** Streaming with `tar` via `docker compose exec -T` avoids the `invalid symlink` error that `docker compose cp` hits on font symlinks. `community/` is already in `.gitignore`, so it won't clutter your Git repo.
 
 ---
 

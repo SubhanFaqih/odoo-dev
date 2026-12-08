@@ -34,6 +34,7 @@ services:
       - odoo-web-data:/var/lib/odoo
       - ./config:/etc/odoo:ro
       - ./addons:/mnt/extra-addons
+      - ./enterprise:/mnt/enterprise:ro
     command: ["--dev=all"]
 
 volumes:
