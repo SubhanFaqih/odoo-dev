@@ -1,7 +1,10 @@
 {
-  "python.analysis.extraPaths": [
-    "${workspaceFolder}/.odoo-src",
-    "${workspaceFolder}/addons",
-    "${workspaceFolder}/tutorials"
-  ]
+  "python.defaultInterpreterPath": "/usr/bin/python3",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
 }

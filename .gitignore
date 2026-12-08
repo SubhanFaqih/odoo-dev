@@ -1,10 +1,5 @@
-.env
 .odoo-src/
+addons/perpustakaan
 __pycache__/
 *.py[cod]
-*$py.class
-.pytest_cache/
-.DS_Store
-*.log
-tutorials/
 roadmap.md
