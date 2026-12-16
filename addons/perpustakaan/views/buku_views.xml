@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIST -->
+    <record id="view_buku_list" model="ir.ui.view">
+        <field name="name">perpustakaan.buku.list</field>
+        <field name="model">perpustakaan.buku</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="kode" />
+                <field name="name" />
+                <field name="penulis" />
+                <field name="kategori_id" />
+                <field name="stok" />
+                <field name="stok_tersedia" />
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM -->
+    <record id="view_buku_form" model="ir.ui.view">
+        <field name="name">perpustakaan.buku.form</field>
+        <field name="model">perpustakaan.buku</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="sampul" widget="image" class="oe_avatar" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" placeholder="Judul buku" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi">
+                            <field name="kode" />
+                            <field name="penulis" />
+                            <field name="penerbit" />
+                            <field name="tahun_terbit" />
+                        </group>
+                        <group string="Stok">
+                            <field name="kategori_id" />
+                            <field name="stok" />
+                            <field name="stok_tersedia" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deskripsi">
+                            <field name="deskripsi" />
+                        </page>
+                        <page string="Riwayat Peminjaman">
+                            <field name="peminjaman_ids" readonly="1">
+                                <list>
+                                    <field name="name" />
+                                    <field name="anggota_id" />
+                                    <field name="tanggal_pinjam" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH -->
+    <record id="view_buku_search" model="ir.ui.view">
+        <field name="name">perpustakaan.buku.search</field>
+        <field name="model">perpustakaan.buku</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Judul / Kode"
+                    filter_domain="['|', ('name', 'ilike', self), ('kode', 'ilike', self)]" />
+                <field name="penulis" />
+                <filter name="filter_tersedia" string="Tersedia"
+                    domain="[('stok_tersedia', '>', 0)]" />
+                <separator />
+                <filter name="filter_arsip" string="Diarsipkan" domain="[('active', '=', False)]" />
+                <group>
+                    <filter name="group_kategori" string="Kategori"
+                        context="{'group_by': 'kategori_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_buku" model="ir.actions.act_window">
+        <field name="name">Buku</field>
+        <field name="res_model">perpustakaan.buku</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tambahkan buku pertama Anda</p>
+        </field>
+    </record>
+
+    <record id="action_kategori" model="ir.actions.act_window">
+        <field name="name">Kategori Buku</field>
+        <field name="res_model">perpustakaan.kategori</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

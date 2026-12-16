@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_perpustakaan_root" name="Perpustakaan" sequence="10"
+        web_icon="perpustakaan,static/description/icon.png" />
+
+    <menuitem id="menu_transaksi" name="Transaksi" parent="menu_perpustakaan_root" sequence="10" />
+    <menuitem id="menu_peminjaman" name="Peminjaman" parent="menu_transaksi"
+        action="action_peminjaman" sequence="10" />
+
+    <menuitem id="menu_master" name="Data Master" parent="menu_perpustakaan_root" sequence="20" />
+    <menuitem id="menu_buku" name="Buku" parent="menu_master" action="action_buku" sequence="10" />
+    <menuitem id="menu_anggota" name="Anggota" parent="menu_master" action="action_anggota"
+        sequence="20" />
+    <menuitem id="menu_kategori" name="Kategori" parent="menu_master" action="action_kategori"
+        sequence="30" />
+</odoo>

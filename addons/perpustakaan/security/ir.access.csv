@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_buku_user,buku user,perpustakaan.buku,perpustakaan.group_perpustakaan_user,cru,
+access_buku_manager,buku manager,perpustakaan.buku,perpustakaan.group_perpustakaan_manager,crud,
+access_buku_base_user,buku base user,perpustakaan.buku,base.group_user,crud,
+access_kategori_user,kategori user,perpustakaan.kategori,perpustakaan.group_perpustakaan_user,cru,
+access_kategori_manager,kategori manager,perpustakaan.kategori,perpustakaan.group_perpustakaan_manager,crud,
+access_kategori_base_user,kategori base user,perpustakaan.kategori,base.group_user,crud,
+access_anggota_user,anggota user,perpustakaan.anggota,perpustakaan.group_perpustakaan_user,cru,
+access_anggota_manager,anggota manager,perpustakaan.anggota,perpustakaan.group_perpustakaan_manager,crud,
+access_anggota_base_user,anggota base user,perpustakaan.anggota,base.group_user,crud,
+access_peminjaman_user,peminjaman user,perpustakaan.peminjaman,perpustakaan.group_perpustakaan_user,cru,
+access_peminjaman_manager,peminjaman manager,perpustakaan.peminjaman,perpustakaan.group_perpustakaan_manager,crud,
+access_peminjaman_base_user,peminjaman base user,perpustakaan.peminjaman,base.group_user,crud,
+access_perpanjang_wizard_base_user,perpanjang wizard base user,perpustakaan.perpanjang.wizard,base.group_user,crud,
+
+access_peminjaman_base_user,peminjaman base user,perpustakaan.peminjaman,base.group_user,crud,
+access_perpanjang_wizard_base_user,perpanjang wizard base user,perpustakaan.perpanjang.wizard,base.group_user,crud,

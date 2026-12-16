@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_peminjaman_form" model="ir.ui.view">
+        <field name="name">perpustakaan.peminjaman.form</field>
+        <field name="model">perpustakaan.peminjaman</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_konfirmasi" type="object" string="Konfirmasi" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_kembalikan" type="object" string="Kembalikan" class="btn-primary" invisible="state != 'dipinjam'"/>
+                    <button name="action_batal" type="object" string="Batalkan" invisible="state not in ('draft', 'dipinjam')"/>
+                    <button name="action_draft" type="object" string="Set ke Draft" invisible="state != 'batal'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,dipinjam,kembali"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="anggota_id" readonly="state != 'draft'"/>
+                            <field name="buku_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="tanggal_pinjam" readonly="state != 'draft'"/>
+                            <field name="durasi_hari" readonly="state != 'draft'"/>
+                            <field name="tanggal_jatuh_tempo"/>
+                            <field name="tanggal_kembali" invisible="state != 'kembali'"/>
+                            <field name="denda" invisible="state != 'kembali'"/>
+                        </group>
+                    </group>
+                    <field name="catatan" placeholder="Catatan..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_peminjaman_list" model="ir.ui.view">
+        <field name="name">perpustakaan.peminjaman.list</field>
+        <field name="model">perpustakaan.peminjaman</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'dipinjam' and tanggal_jatuh_tempo &lt; context_today().strftime('%Y-%m-%d')"
+                  decoration-muted="state in ('kembali', 'batal')">
+                <field name="name"/>
+                <field name="anggota_id"/>
+                <field name="buku_id"/>
+                <field name="tanggal_pinjam"/>
+                <field name="tanggal_jatuh_tempo"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_peminjaman" model="ir.actions.act_window">
+        <field name="name">Peminjaman</field>
+        <field name="res_model">perpustakaan.peminjaman</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
