@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_travel_package_list" model="ir.ui.view">
+        <field name="name">travel.package.list</field>
+        <field name="model">travel.package</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="package_id"/>
+                <field name="departure_date"/>
+                <field name="return_date"/>
+                <field name="quota"/>
+                <field name="remaining_quota"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_travel_package_form" model="ir.ui.view">
+        <field name="name">travel.package.form</field>
+        <field name="model">travel.package</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Done" class="btn-primary" invisible="state != 'confirm'" groups="travel.group_travel_manager"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'confirm'" groups="travel.group_travel_manager"/>
+                    <button name="action_update_jamaah" type="object" string="Update Jamaah" class="btn-secondary" invisible="state != 'confirm'"/>
+                    <button name="action_export_manifest_xlsx" type="object" string="Export Manifest (Excel)" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart" invisible="sale_order_count == 0">
+                            <field name="sale_order_count" widget="statinfo" string="Sales Orders"/>
+                        </button>
+                    </div>
+                    <field name="currency_id" invisible="1"/>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <group string="Informasi Jadwal" name="schedule_info">
+                        <group>
+                            <field name="departure_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="return_date" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Produk" name="product_info">
+                        <group>
+                            <field name="product_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="package_id" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Seats" name="seats_info">
+                        <group>
+                            <field name="quota" readonly="state != 'draft'"/>
+                            <field name="remaining_quota"/>
+                        </group>
+                        <group>
+                            <field name="quota_progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Hotel Lines" name="hotel_lines">
+                            <field name="hotel_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="partner_id" context="{'default_is_hotel': True}"/>
+                                    <field name="check_in_date"/>
+                                    <field name="check_out_date"/>
+                                    <field name="city"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Airline Lines" name="airline_lines">
+                            <field name="airline_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="partner_id" context="{'default_is_airline': True}"/>
+                                    <field name="departure_date"/>
+                                    <field name="origin_city"/>
+                                    <field name="destination_city"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Schedule Lines" name="schedule_lines">
+                            <field name="schedule_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="activity_date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Manifest" name="manifest">
+                            <field name="manifest_line_ids" readonly="1">
+                                <list>
+                                    <field name="title"/>
+                                    <field name="passport_name"/>
+                                    <field name="gender"/>
+                                    <field name="no_ktp"/>
+                                    <field name="passport_number"/>
+                                    <field name="birth_date"/>
+                                    <field name="birth_place"/>
+                                    <field name="passport_issue_date"/>
+                                    <field name="passport_expiry"/>
+                                    <field name="immigration_office"/>
+                                    <field name="room_type"/>
+                                    <field name="age"/>
+                                    <field name="mahrom_id"/>
+                                    <field name="agent_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="HPP Lines" name="hpp_lines">
+                            <field name="hpp_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_cost"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_travel_package_calendar" model="ir.ui.view">
+        <field name="name">travel.package.calendar</field>
+        <field name="model">travel.package</field>
+        <field name="arch" type="xml">
+            <calendar string="Travel Package" mode="month" date_start="departure_date" date_stop="return_date" color="state">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="quota"/>
+                <field name="remaining_quota"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_travel_package_search" model="ir.ui.view">
+        <field name="name">travel.package.search</field>
+        <field name="model">travel.package</field>
+        <field name="arch" type="xml">
+            <search string="Search Travel Package">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="package_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="filter_confirm" domain="[('state', '=', 'confirm')]"/>
+                <filter string="Done" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Available Seats" name="filter_available" domain="[('remaining_quota', '&gt;', 0)]"/>
+                <group>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Sale Product" name="group_by_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Tanggal Berangkat" name="group_by_departure" context="{'group_by': 'departure_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_travel_package" model="ir.actions.act_window">
+        <field name="name">Travel Package</field>
+        <field name="res_model">travel.package</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+</odoo>

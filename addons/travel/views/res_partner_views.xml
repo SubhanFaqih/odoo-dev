@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_list_inherit_travel" model="ir.ui.view">
+        <field name="name">res.partner.list.inherit.travel</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="is_travel_customer" optional="show"/>
+                <field name="is_airline" optional="hide"/>
+                <field name="is_hotel" optional="hide"/>
+                <field name="passport_number" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_travel" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.travel</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="after">
+                <field name="is_travel_customer"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group[@name='container_row_2']" position="inside">
+                <group string="Travel" name="travel">
+                    <field name="is_airline"/>
+                    <field name="is_hotel"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <group string="Additional Information" name="travel_additional_info" invisible="is_company or is_airline or is_hotel">
+                    <group>
+                        <field name="no_ktp"/>
+                        <field name="father_name"/>
+                        <field name="father_job"/>
+                        <field name="birth_place"/>
+                        <field name="education"/>
+                        <field name="marital_status"/>
+                    </group>
+                    <group>
+                        <field name="gender"/>
+                        <field name="mother_name"/>
+                        <field name="mother_job"/>
+                        <field name="birth_date"/>
+                        <field name="blood_type"/>
+                        <field name="shirt_size"/>
+                    </group>
+                </group>
+                <group string="Passpor Information" name="travel_passport_info" invisible="is_company or is_airline or is_hotel">
+                    <group>
+                        <field name="passport_number"/>
+                        <field name="passport_issue_date"/>
+                        <field name="immigration_office"/>
+                    </group>
+                    <group>
+                        <field name="passport_name"/>
+                        <field name="passport_expiry"/>
+                    </group>
+                </group>
+                <group string="Scan Document" name="travel_scan_document" invisible="is_company or is_airline or is_hotel">
+                    <group>
+                        <field name="scan_passport" widget="image"/>
+                        <field name="scan_ktp" widget="image"/>
+                    </group>
+                    <group>
+                        <field name="scan_marriage_book" widget="image"/>
+                        <field name="scan_kk" widget="image"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_inherit_travel" model="ir.ui.view">
+        <field name="name">res.partner.select.inherit.travel</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_vat_set']" position="after">
+                <separator/>
+                <filter string="Airlines" name="filter_airlines" domain="[('is_airline', '=', True)]"/>
+                <filter string="Hotel" name="filter_hotel" domain="[('is_hotel', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_travel_partner" model="ir.actions.act_window">
+        <field name="name">Jamaah</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'default_is_travel_customer': True}</field>
+    </record>
+
+    <record id="action_travel_airlines" model="ir.actions.act_window">
+        <field name="name">Airlines</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'default_is_airline': True, 'search_default_filter_airlines': 1}</field>
+    </record>
+
+    <record id="action_travel_hotel" model="ir.actions.act_window">
+        <field name="name">Hotel</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'default_is_hotel': True, 'search_default_filter_hotel': 1}</field>
+    </record>
+</odoo>

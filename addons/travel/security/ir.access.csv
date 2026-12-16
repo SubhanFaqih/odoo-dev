@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_travel_package_user,travel package user,travel.package,travel.group_travel_user,cru,
+access_travel_package_manager,travel package manager,travel.package,travel.group_travel_manager,crud,
+access_travel_hotel_line_user,travel hotel line user,travel.hotel.line,travel.group_travel_user,cru,
+access_travel_hotel_line_manager,travel hotel line manager,travel.hotel.line,travel.group_travel_manager,crud,
+access_travel_airline_line_user,travel airline line user,travel.airline.line,travel.group_travel_user,cru,
+access_travel_airline_line_manager,travel airline line manager,travel.airline.line,travel.group_travel_manager,crud,
+access_travel_schedule_line_user,travel schedule line user,travel.schedule.line,travel.group_travel_user,cru,
+access_travel_schedule_line_manager,travel schedule line manager,travel.schedule.line,travel.group_travel_manager,crud,
+access_travel_hpp_line_user,travel hpp line user,travel.hpp.line,travel.group_travel_user,cru,
+access_travel_hpp_line_manager,travel hpp line manager,travel.hpp.line,travel.group_travel_manager,crud,
+access_travel_manifest_line_user,travel manifest line user,travel.manifest.line,travel.group_travel_user,cru,
+access_travel_manifest_line_manager,travel manifest line manager,travel.manifest.line,travel.group_travel_manager,crud,

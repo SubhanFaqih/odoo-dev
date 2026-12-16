@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_travel_package" model="ir.actions.report">
+        <field name="name">Manifest &amp; Itinerary</field>
+        <field name="model">travel.package</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">travel.report_travel_package_doc</field>
+        <field name="binding_model_id" ref="model_travel_package"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Manifest Itinerary - %s' % (object.name)</field>
+    </record>
+
+    <template id="report_travel_package_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Travel Package: <span t-field="o.name"/></h2>
+                        <table class="table table-sm mt-3">
+                            <tr>
+                                <th>Produk</th>
+                                <td><span t-field="o.product_id.name"/></td>
+                                <th>Tanggal Berangkat</th>
+                                <td><span t-field="o.departure_date"/></td>
+                            </tr>
+                            <tr>
+                                <th>Kuota</th>
+                                <td><span t-field="o.quota"/> (Sisa: <span t-field="o.remaining_quota"/>)</td>
+                                <th>Tanggal Kembali</th>
+                                <td><span t-field="o.return_date"/></td>
+                            </tr>
+                        </table>
+
+                        <h4 class="mt-4">Hotel</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Nama Hotel</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Kota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.hotel_line_ids" t-as="h">
+                                    <td><span t-field="h.partner_id.name"/></td>
+                                    <td><span t-field="h.check_in_date"/></td>
+                                    <td><span t-field="h.check_out_date"/></td>
+                                    <td><span t-field="h.city"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-3">Airlines</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Nama Airline</th>
+                                    <th>Tanggal Berangkat</th>
+                                    <th>Kota Asal</th>
+                                    <th>Kota Tujuan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.airline_line_ids" t-as="a">
+                                    <td><span t-field="a.partner_id.name"/></td>
+                                    <td><span t-field="a.departure_date"/></td>
+                                    <td><span t-field="a.origin_city"/></td>
+                                    <td><span t-field="a.destination_city"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-3">Schedule</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Nama Kegiatan</th>
+                                    <th>Tanggal Kegiatan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.schedule_line_ids" t-as="s">
+                                    <td><span t-field="s.name"/></td>
+                                    <td><span t-field="s.activity_date"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-4">Daftar Manifest Jamaah</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Nama Passpor</th>
+                                    <th>JK</th>
+                                    <th>No. KTP</th>
+                                    <th>No. Passpor</th>
+                                    <th>Kamar</th>
+                                    <th>Umur</th>
+                                    <th>Mahrom</th>
+                                    <th>Agent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.manifest_line_ids" t-as="m">
+                                    <td><span t-field="m.title"/></td>
+                                    <td><span t-field="m.passport_name"/></td>
+                                    <td><span t-field="m.gender"/></td>
+                                    <td><span t-field="m.no_ktp"/></td>
+                                    <td><span t-field="m.passport_number"/></td>
+                                    <td><span t-field="m.room_type"/></td>
+                                    <td><span t-field="m.age"/></td>
+                                    <td><span t-field="m.mahrom_id.name"/></td>
+                                    <td><span t-field="m.agent_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

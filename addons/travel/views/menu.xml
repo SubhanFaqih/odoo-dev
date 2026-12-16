@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_travel_root" name="Travel" sequence="20"
+        web_icon="travel,static/description/icon.jpeg"/>
+
+    <menuitem id="menu_travel_master" name="Master Data" parent="menu_travel_root" sequence="20"/>
+    <menuitem id="menu_travel_product" name="Produk" parent="menu_travel_master" action="action_travel_product" sequence="10"/>
+    <menuitem id="menu_travel_paket_produk" name="Paket Produk" parent="menu_travel_master" action="action_travel_paket_produk" sequence="20"/>
+    <menuitem id="menu_travel_partner" name="Jamaah" parent="menu_travel_master" action="action_travel_partner" sequence="30"/>
+    <menuitem id="menu_travel_airlines" name="Airlines" parent="menu_travel_master" action="action_travel_airlines" sequence="40"/>
+    <menuitem id="menu_travel_hotel" name="Hotel" parent="menu_travel_master" action="action_travel_hotel" sequence="50"/>
+
+    <menuitem id="menu_travel_transaction" name="Transaction" parent="menu_travel_root" sequence="30"/>
+    <menuitem id="menu_travel_package" name="Travel Package" parent="menu_travel_transaction" action="action_travel_package" sequence="10"/>
+    <menuitem id="menu_travel_sale_order" name="Sales Orders" parent="menu_travel_transaction" action="action_travel_sale_order" sequence="20"/>
+    <menuitem id="menu_travel_invoice" name="Invoices" parent="menu_travel_transaction" action="account.action_move_out_invoice_type" sequence="30"/>
+</odoo>

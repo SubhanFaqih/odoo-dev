@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_travel_invoice" model="ir.actions.report">
+        <field name="name">Cetak Invoice</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">travel.report_travel_invoice_doc</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Invoice - %s' % (object.name)</field>
+    </record>
+
+    <template id="report_travel_invoice_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <h2 class="text-center fw-bold mb-4">CUSTOMER INVOICE</h2>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <th style="width: 30%;">Customer</th>
+                                        <td><span t-field="o.partner_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Address</th>
+                                        <td>
+                                            <t t-out="', '.join(filter(None, [o.partner_id.street, o.partner_id.city]))"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Mobile</th>
+                                        <td><span t-field="o.partner_id.phone"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <th style="width: 30%;">No</th>
+                                        <td><span t-field="o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <td>
+                                            <t t-if="o.invoice_date" t-out="o.invoice_date.strftime('%d %B %Y')"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>QTY</th>
+                                    <th>Price Unit</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="l">
+                                    <td><span t-out="l.product_id.name or l.name"/></td>
+                                    <td><t t-out="'%.2f' % l.quantity"/></td>
+                                    <td class="text-end"><t t-out="'{:,.2f}'.format(l.price_unit)"/></td>
+                                    <td class="text-end">
+                                        <span t-field="l.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th colspan="3" class="text-end">Total</th>
+                                    <th class="text-end">
+                                        <span t-field="o.amount_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h5 class="text-center fw-bold mt-4 mb-2">PAYMENT</h5>
+                        <t t-set="payments" t-value="(o.invoice_payments_widget or {}).get('content', [])"/>
+                        <table class="table table-sm table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Tanggal</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="payments" t-as="p">
+                                    <td><t t-out="p.get('journal_name', '')"/></td>
+                                    <td><t t-out="p.get('date', '')"/></td>
+                                    <td class="text-end">
+                                        <t t-out="p.get('amount', 0.0)" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="not payments">
+                                    <td colspan="3" class="text-muted">Belum ada pembayaran</td>
+                                </tr>
+                                <tr>
+                                    <th colspan="2" class="text-end">Sisa</th>
+                                    <th class="text-end">
+                                        <span t-field="o.amount_residual" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="width: 320px; margin: 40px auto 0 auto; border: 1px solid #000; text-align: center; padding: 8px;">
+                            <div class="fw-bold">Finance</div>
+                            <div style="height: 70px;"></div>
+                            <div class="fw-bold">
+                                <t t-out="o.invoice_user_id.name or env.user.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_travel_delivery_order" model="ir.actions.report">
+        <field name="name">Report Delivery Order</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">travel.report_travel_delivery_order_doc</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Delivery Order - %s' % (object.name)</field>
+    </record>
+
+    <template id="report_travel_delivery_order_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <h2 class="text-center fw-bold mb-4">DELIVERY ORDER</h2>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <th style="width: 30%;">Customer</th>
+                                        <td><span t-field="o.partner_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Address</th>
+                                        <td>
+                                            <t t-out="', '.join(filter(None, [o.partner_id.street, o.partner_id.city]))"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Mobile</th>
+                                        <td><span t-field="o.partner_id.phone"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <th style="width: 30%;">No</th>
+                                        <td><span t-field="o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <td>
+                                            <t t-if="o.scheduled_date" t-out="o.scheduled_date.strftime('%d %B %Y')"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>QTY</th>
+                                    <th>Unit of Measure</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.move_ids" t-as="m">
+                                    <td><span t-field="m.product_id.name"/></td>
+                                    <td><t t-out="'%.2f' % m.product_uom_qty"/></td>
+                                    <td><span t-field="m.uom_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="width: 320px; margin: 40px auto 0 auto; border: 1px solid #000; text-align: center; padding: 8px;">
+                            <div class="fw-bold">Mengetahui</div>
+                            <div style="height: 70px;"></div>
+                            <div class="fw-bold">
+                                <t t-out="o.user_id.name or env.user.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
