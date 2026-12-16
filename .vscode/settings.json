@@ -6,6 +6,5 @@
     "editor.codeActionsOnSave": {
       "source.organizeImports": "explicit"
     }
-  },
-  "python-envs.defaultEnvManager": "ms-python.python:system"
+  }
 }

@@ -34,7 +34,7 @@ Since DB credentials are configured in `config/odoo.conf`, install and upgrade c
 
 ```bash
 # Scaffold a new module inside addons/
-docker compose run --rm --no-deps --user $(id -u):$(id -g) odoo scaffold MODULE_NAME /mnt/extra-addons
+docker compose run --rm --no-deps --user $(id -u):$(id -g) odoo odoo scaffold MODULE_NAME /mnt/extra-addons
 
 # Restart Odoo so the new module folder is picked up in addons_path
 docker compose restart odoo

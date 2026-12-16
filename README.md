@@ -86,7 +86,7 @@ Open the **Extensions** panel (`Ctrl+Shift+X`) and install these extensions *(ma
 1. Press `Ctrl+Shift+P` → **Developer: Reload Window**.
 2. Open any `.py` file inside `addons/`.
 3. If the bottom-right status bar shows **Select Python Interpreter**, pick `/usr/bin/python3`.
-4. Click **`Odoo (...)`** in the bottom status bar and select the **`main`** profile (from `odools.toml`).
+4. Click **`Odoo (...)`** in the bottom status bar and verify the **`default`** profile (from `odools.toml`) is selected.
 5. Give it a few seconds to finish initial indexing—then autocomplete and **Go to Definition** are ready to go!
 
 ---
@@ -97,7 +97,7 @@ Open the **Extensions** panel (`Ctrl+Shift+X`) and install these extensions *(ma
 Use `--user $(id -u):$(id -g)` when scaffolding so the generated files in `addons/` are owned by your host user:
 
 ```bash
-docker compose run --rm --no-deps --user $(id -u):$(id -g) odoo scaffold my_module /mnt/extra-addons
+docker compose run --rm --no-deps --user $(id -u):$(id -g) odoo odoo scaffold my_module /mnt/extra-addons
 docker compose restart odoo
 ```
 

@@ -1,5 +1,5 @@
 [[config]]
-name = "main"
+name = "default"
 odoo_path = "community"
 addons_paths = [
     "community/odoo/addons",
